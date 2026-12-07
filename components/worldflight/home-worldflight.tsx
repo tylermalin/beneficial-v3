@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Script from 'next/script'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
+import { resources } from '@/lib/resources'
 
 declare global {
   interface Window {
@@ -54,6 +55,69 @@ const TREES: { q: string; vars: [string, Owner][] }[] = [
 ]
 
 const WAYPOINTS = ['Surface', 'The seam', "What's built", 'Whole']
+
+// Free tools and guides that live on this site (off-site items such as the book are left out).
+const FEATURED = resources.filter((r) => r.status === 'available' && !r.url.startsWith('http'))
+
+function FeaturedCarousel() {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [idx, setIdx] = useState(0)
+
+  function go(i: number) {
+    const track = trackRef.current
+    if (!track) return
+    const n = Math.max(0, Math.min(FEATURED.length - 1, i))
+    const card = track.children[n] as HTMLElement | undefined
+    if (card) track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    const onScroll = () => {
+      const cards = Array.from(track.children) as HTMLElement[]
+      let best = 0
+      let bestDist = Infinity
+      cards.forEach((c, i) => {
+        const d = Math.abs(c.offsetLeft - track.offsetLeft - track.scrollLeft)
+        if (d < bestDist) { bestDist = d; best = i }
+      })
+      setIdx(best)
+    }
+    track.addEventListener('scroll', onScroll, { passive: true })
+    return () => track.removeEventListener('scroll', onScroll)
+  }, [])
+
+  if (!FEATURED.length) return null
+
+  return (
+    <div className="wf-car" role="region" aria-roledescription="carousel" aria-label="Featured resources">
+      <div className="wf-car__track" ref={trackRef} tabIndex={0}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) } }}>
+        {FEATURED.map((r, i) => (
+          <a key={r.slug} href={r.url} className="wf-car__card" aria-roledescription="slide" aria-label={`${i + 1} of ${FEATURED.length}: ${r.title}`}>
+            <span className="wf-car__tag">{r.format}</span>
+            <h3 className="wf-car__title">{r.title}</h3>
+            <p className="wf-car__sub">{r.subtitle}</p>
+            <span className="wf-car__cta">{r.cta ?? 'Open'} <span aria-hidden="true">&rarr;</span></span>
+            {r.note ? <span className="wf-car__note">{r.note}</span> : null}
+          </a>
+        ))}
+      </div>
+      <div className="wf-car__ctrl">
+        <div className="wf-car__dots">
+          {FEATURED.map((r, i) => (
+            <button key={r.slug} type="button" className="wf-car__dot" aria-label={`Show ${r.title}`} aria-current={i === idx} onClick={() => go(i)} />
+          ))}
+        </div>
+        <div className="wf-car__arrows">
+          <button type="button" className="wf-car__arrow" aria-label="Previous resource" disabled={idx === 0} onClick={() => go(idx - 1)}>&larr;</button>
+          <button type="button" className="wf-car__arrow" aria-label="Next resource" disabled={idx === FEATURED.length - 1} onClick={() => go(idx + 1)}>&rarr;</button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export function HomeWorldflight() {
   const [dep, setDep] = useState(0)
@@ -203,6 +267,18 @@ export function HomeWorldflight() {
           </ul>
         </section>
 
+        {/* Featured resources */}
+        <section className="wf-sec wf-sec--line" aria-labelledby="feat-title">
+          <div className="wf-feat__head">
+            <div>
+              <p className="wf-kicker">Featured resources</p>
+              <h2 id="feat-title" className="sc-display sc-display--lg">Free tools we built from the work.</h2>
+            </div>
+            <a className="wf-feat__all" href="/resources">All resources &rarr;</a>
+          </div>
+          <FeaturedCarousel />
+        </section>
+
         {/* Tiers */}
         <section className="wf-sec wf-sec--line" aria-labelledby="tiers-title">
           <p className="wf-kicker">How it works</p>
@@ -341,4 +417,29 @@ body .sc-world__scrim.sc-scrim--band { background:linear-gradient(to top, rgba(0
 .wf-btn { display:inline-flex; align-items:center; gap:.5rem; margin-top:2.2rem; background:var(--sc-accent); color:var(--sc-accent-ink); font:500 15px var(--sc-font-text); text-decoration:none; padding:.9rem 1.5rem; border-radius:8px; transition:transform .12s var(--sc-ease-out),filter .15s; }
 .wf-btn:hover { filter:brightness(1.06); } .wf-btn:active { transform:translateY(1px); }
 .wf-btn:focus-visible { outline:2px solid var(--sc-accent); outline-offset:3px; }
+.wf-feat__head { display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; flex-wrap:wrap; }
+.wf-feat__all { color:var(--sc-ink); font:500 15px var(--sc-font-text); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.3); padding-bottom:2px; }
+.wf-feat__all:hover { border-bottom-color:var(--sc-accent); color:var(--sc-accent); }
+.wf-car { margin-top:2.5rem; }
+.wf-car__track { display:flex; gap:1.25rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; padding-bottom:.25rem; }
+.wf-car__track::-webkit-scrollbar { display:none; }
+.wf-car__track:focus-visible { outline:2px solid var(--sc-accent); outline-offset:4px; border-radius:12px; }
+.wf-car__card { flex:0 0 min(560px, 86%); scroll-snap-align:start; display:flex; flex-direction:column; gap:1rem; background:var(--sc-surface); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:clamp(1.6rem,3vw,2.4rem); color:var(--sc-ink); text-decoration:none; min-height:300px; transition:border-color .15s, background .15s; }
+.wf-car__card:hover { border-color:rgba(204,255,0,.5); background:#121207; }
+.wf-car__card:focus-visible { outline:2px solid var(--sc-accent); outline-offset:3px; }
+.wf-car__tag { align-self:flex-start; font:500 11px var(--sc-font-mono,"JetBrains Mono",monospace); letter-spacing:.1em; text-transform:uppercase; color:var(--sc-accent); border:1px solid rgba(204,255,0,.4); border-radius:4px; padding:.25rem .55rem; }
+.wf-car__title { margin:0; font-size:clamp(1.5rem,2.6vw,2rem); font-weight:300; letter-spacing:-.02em; line-height:1.1; }
+.wf-car__sub { margin:0; color:var(--sc-ink-soft); font-size:15px; line-height:1.6; }
+.wf-car__cta { margin-top:auto; font:500 15px var(--sc-font-text); color:var(--sc-ink); }
+.wf-car__card:hover .wf-car__cta { color:var(--sc-accent); }
+.wf-car__note { font-size:12px; color:var(--sc-ink-soft); }
+.wf-car__ctrl { display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; }
+.wf-car__dots { display:flex; gap:.5rem; }
+.wf-car__dot { width:8px; height:8px; border-radius:50%; border:0; padding:0; background:rgba(255,255,255,.25); cursor:pointer; transition:background .15s, transform .15s; }
+.wf-car__dot[aria-current="true"] { background:var(--sc-accent); transform:scale(1.3); }
+.wf-car__arrows { display:flex; gap:.5rem; }
+.wf-car__arrow { width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.2); background:transparent; color:var(--sc-ink); font-size:18px; cursor:pointer; transition:background .15s, color .15s, border-color .15s; }
+.wf-car__arrow:hover:not(:disabled) { background:var(--sc-ink); color:var(--sc-accent-ink); }
+.wf-car__arrow:disabled { opacity:.3; cursor:default; }
+.wf-car__arrow:focus-visible, .wf-car__dot:focus-visible { outline:2px solid var(--sc-accent); outline-offset:3px; }
 `

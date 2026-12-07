@@ -58,8 +58,8 @@ export function RepositionHero() {
               >
                 Book a 30-min call
               </Button>
-              <Button href="/beneficial-technology-services.pdf" variant="secondary" size="lg">
-                Download service sheet
+              <Button href="/beneficial-technology-executive-brief.pdf" variant="secondary" size="lg">
+                Download the executive brief
               </Button>
             </div>
           </Reveal>
