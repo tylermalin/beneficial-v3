@@ -52,7 +52,7 @@ export function Footer() {
               <li><Link href="/#engagements" className="text-body transition-colors hover:text-lime-400">Engagements</Link></li>
               <li><Link href="/resources" className="text-body transition-colors hover:text-lime-400">Resources</Link></li>
               <li><Link href="/about" className="text-body transition-colors hover:text-lime-400">About</Link></li>
-              <li><Link href="/beneficial-technology-services.pdf" className="text-body transition-colors hover:text-lime-400">Service sheet (PDF)</Link></li>
+              <li><a href="/beneficial-technology-executive-brief.pdf" target="_blank" rel="noopener" className="text-body transition-colors hover:text-lime-400">Executive brief (PDF)</a></li>
             </ul>
           </div>
 

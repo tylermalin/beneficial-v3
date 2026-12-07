@@ -43,6 +43,7 @@ const nextConfig = {
       { source: '/start-your-venture-journey', destination: '/', permanent: true },
       { source: '/enterprise-ai-strategy-sprint', destination: '/#engagements', permanent: true },
       { source: '/tokenization', destination: '/resources/tokenization-report', permanent: true },
+      { source: '/beneficial-technology-services.pdf', destination: '/beneficial-technology-executive-brief.pdf', permanent: true },
     ]
   },
 }
