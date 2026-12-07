@@ -11,51 +11,45 @@ declare global {
   }
 }
 
-type Owner = 'you' | 'counsel' | 'facts'
-const OWNER_LABEL: Record<Owner, string> = { you: 'You control', counsel: 'Needs counsel', facts: 'Gather facts' }
+type Owner = 'eng' | 'both' | 'counsel'
+const OWNER_LABEL: Record<Owner, string> = { eng: 'Engineering', both: 'Engineering + GC', counsel: 'General counsel' }
+const OWNER_CLASS: Record<Owner, string> = { eng: 'you', both: 'facts', counsel: 'counsel' }
 
 const TREES: { q: string; vars: [string, Owner][] }[] = [
-  { q: 'Is our token a security?', vars: [
-    ['How the token is sold and marketed', 'you'],
-    ['What the token does at launch vs. later', 'you'],
-    ['How decentralized the network and effort are', 'facts'],
-    ['Where buyers are and how they are reached', 'you'],
-    ['Which legal framework(s) apply to that pattern', 'counsel'],
+  { q: 'Can we run Claude or GPT on patient intake and vendor BAAs?', vars: [
+    ['Where inference runs, and whether prompts are logged or retained', 'eng'],
+    ['Whether each model vendor will sign a BAA for that deployment', 'both'],
+    ['Whether extracted terms are checked word for word against the source document', 'eng'],
+    ['Which deviations stop for a signed, logged human approval', 'both'],
+    ['Which HIPAA obligations and contract thresholds govern sign-off', 'counsel'],
   ]},
-  { q: 'Do we need a Cayman foundation?', vars: [
-    ['What the entity needs to hold or do', 'you'],
-    ['Where your team, buyers, and operations sit', 'facts'],
-    ['Tax posture of the founders and the entity', 'counsel'],
-    ['Governance model: foundation, company, or DAO wrapper', 'you'],
-    ['Banking, audit, and ongoing admin you can sustain', 'you'],
+  { q: 'Does our AI underwriting or Reg E workflow create regulatory exposure?', vars: [
+    ['Which decisions the model makes, and which it only recommends', 'eng'],
+    ['Whether every adverse outcome can be traced to its inputs and explained', 'eng'],
+    ['What the audit trail records, and who can change it', 'eng'],
+    ['Where a person must review before a consumer is affected', 'both'],
+    ['Which lending, dispute and fair-lending rules apply', 'counsel'],
   ]},
-  { q: 'Can we sell carbon credits on-chain?', vars: [
-    ['What the credit actually is: registry, methodology, vintage', 'facts'],
-    ['Registry rules on tokenization and transfer', 'facts'],
-    ['How the token maps to the underlying credit', 'you'],
-    ['Commodity or securities characterization on-chain', 'counsel'],
-    ['Buyer location and cross-border transfer rules', 'counsel'],
+  { q: 'How do we use AI on legal work without putting privilege at risk?', vars: [
+    ['Which systems and vendors see privileged material', 'eng'],
+    ['Whether any data is retained or used to train a model', 'eng'],
+    ['How privileged and non-privileged work are kept apart', 'both'],
+    ['Who directs the work, and under what engagement', 'counsel'],
+    ['Whether and how privilege applies to the arrangement', 'counsel'],
   ]},
-  { q: 'Does our AI feature trigger regulated obligations?', vars: [
-    ['What decision the AI influences', 'you'],
-    ['Sector rules for that decision', 'counsel'],
-    ['Data the model uses: personal, sensitive, cross-border', 'facts'],
-    ['Degree of human oversight in the loop', 'you'],
-    ['Jurisdictions of your users', 'facts'],
+  { q: 'Will this AI system pass a buyer’s security review at exit?', vars: [
+    ['Where customer data flows and where it is stored', 'eng'],
+    ['Whether any third party trains on that data', 'eng'],
+    ['Evaluation results and change history a buyer can inspect', 'eng'],
+    ['Who owns the code, prompts and evaluation sets', 'both'],
+    ['Which model-vendor contract terms survive a sale', 'counsel'],
   ]},
-  { q: 'Can US persons join our token sale?', vars: [
-    ['The token’s characterization', 'counsel'],
-    ['The distribution mechanism: sale, airdrop, rewards', 'you'],
-    ['Eligibility controls you can enforce: KYC, geoblock', 'you'],
-    ['What participants receive and when', 'you'],
-    ['Exemptions or registration paths that fit', 'counsel'],
-  ]},
-  { q: 'Which entity should hold our IP?', vars: [
-    ['Where the IP is created and by whom', 'facts'],
-    ['Who the customer is and where', 'you'],
-    ['Token / foundation vs. operating-company split', 'you'],
-    ['Tax and liability consequences of the holder', 'counsel'],
-    ['Investor and diligence expectations', 'you'],
+  { q: 'Can we reuse one portfolio company’s AI workflow across its sister companies?', vars: [
+    ['Which parts are shared tooling and which are company-specific', 'eng'],
+    ['How each company’s data stays separated', 'eng'],
+    ['Re-running the evaluation suite on each company’s own data', 'eng'],
+    ['Who owns what gets built, company by company', 'both'],
+    ['Whether each company’s contracts and consents allow the reuse', 'counsel'],
   ]},
 ]
 
@@ -133,19 +127,19 @@ export function HomeWorldflight() {
           <div className="sc-world__scrim sc-scrim sc-scrim--band" aria-hidden="true" />
 
           <div className="sc-copy sc-copy--lead" data-sc-copy data-sc-window="hero">
-            <h1 className="sc-display">If your legal questions keep coming back <em>&ldquo;it depends,&rdquo;</em> you&rsquo;re in the right place.</h1>
+            <h1 className="sc-display">When every AI rollout stalls at <em>&ldquo;it depends,&rdquo;</em> you&rsquo;re in the right place.</h1>
           </div>
           <div className="sc-copy sc-copy--lead" data-sc-copy data-sc-window="0.13 0.27">
-            <p className="sc-body">Your counsel sits on one side. Your operating team sits on the other. They never meet in the middle. That gap is where token launches stall, raises slip, and structures get rebuilt after the fact.</p>
+            <p className="sc-body">Your general counsel and CISO sit on one side. Your product and engineering teams sit on the other. The AI pilot sits between them, in committee, for months. That gap is where value-creation plans stall.</p>
           </div>
           <div className="sc-copy sc-copy--lead" data-sc-copy data-sc-window="0.31 0.52">
             <h2 className="sc-display sc-display--lg">Beneficial Technology is the layer that owns the seam.</h2>
           </div>
           <div className="sc-copy sc-copy--trail" data-sc-copy data-sc-window="0.57 0.74">
-            <p className="sc-body">Multi-entity structures. SAFT and SAFE-T instruments. Compliance architecture. Investor narrative. Production software. Built as outputs, not slideware.</p>
+            <p className="sc-body">We ship the production system your GC and CISO can sign: private model deployments that keep no data, compliance checks written into the code, test suites that gate every release, and connectors to the systems you already run. Production code, not slideware.</p>
           </div>
           <div className="sc-copy sc-copy--lead" data-sc-copy data-sc-window="finale">
-            <h2 className="sc-display sc-display--lg">One system. One team that owns it, end to end.</h2>
+            <h2 className="sc-display sc-display--lg">One system. One embedded team that owns it, end to end.</h2>
           </div>
         </div>
 
@@ -173,7 +167,7 @@ export function HomeWorldflight() {
         <section className="wf-sec" id="depends-on" aria-labelledby="dep-title">
           <p className="wf-kicker">The signature question</p>
           <h2 id="dep-title" className="sc-display sc-display--lg">&ldquo;It depends&rdquo; is an answer with the map torn off.</h2>
-          <p className="sc-body wf-lede wf-muted" style={{ marginTop: '1rem' }}>Pick a question you&rsquo;ve been told that on. We&rsquo;ll show the variables it actually turns on: which you control, and which need counsel. Structure only. No answer.</p>
+          <p className="sc-body wf-lede wf-muted" style={{ marginTop: '1rem' }}>Pick a question your portfolio team is stuck on. We&rsquo;ll show the variables it actually turns on: which your engineers control, and which need your general counsel. System architecture only. Not legal advice.</p>
 
           <div className="wf-dep__qs" role="tablist" aria-label="Questions">
             {TREES.map((t, i) => (
@@ -183,16 +177,16 @@ export function HomeWorldflight() {
 
           <div className="wf-dep__panel" role="tabpanel">
             <h3 className="wf-dep__head">{TREES[dep].q}</h3>
-            <p className="wf-muted" style={{ fontSize: 14, margin: 0 }}>The answer turns on these, not on a rule you can look up.</p>
+            <p className="wf-muted" style={{ fontSize: 14, margin: 0 }}>The answer turns on how the system is built, not on a policy memo.</p>
             <ul className="wf-dep__vars">
               {TREES[dep].vars.map(([label, owner]) => (
                 <li key={label} className="wf-dep__var">
                   <p>{label}</p>
-                  <span className={`wf-tag wf-tag--${owner}`}>{OWNER_LABEL[owner]}</span>
+                  <span className={`wf-tag wf-tag--${OWNER_CLASS[owner]}`}>{OWNER_LABEL[owner]}</span>
                 </li>
               ))}
             </ul>
-            <p className="wf-dep__note"><span className="mk">&#9633;</span> A map of what the answer depends on, not the answer. Structure only, reviewed by counsel.</p>
+            <p className="wf-dep__note"><span className="mk">&#9633;</span> A map of what production sign-off depends on, not a 40-page deck. Built for your GC and CISO to review.</p>
             <a className="wf-btn" href="https://cal.com/beneficialtech" style={{ marginTop: '1.4rem' }}>Resolve yours. Book a scoping call</a>
           </div>
         </section>
@@ -200,51 +194,79 @@ export function HomeWorldflight() {
         {/* Who it's for */}
         <section className="wf-sec wf-sec--line" aria-labelledby="who-title">
           <p className="wf-kicker">Who it&rsquo;s for</p>
-          <h2 id="who-title" className="sc-display sc-display--lg">Founders building where the playbook runs out.</h2>
+          <h2 id="who-title" className="sc-display sc-display--lg">For PE operating teams and regulated platforms where &ldquo;mostly right&rdquo; isn&rsquo;t good enough.</h2>
           <ul className="wf-who">
-            <li><h3>Token &amp; network founders</h3><p>Launching a token, designing distribution, and deciding what&rsquo;s a security before the raise, not after.</p></li>
-            <li><h3>Climate-asset builders</h3><p>Issuing carbon and environmental assets on-chain, where the registry, the instrument, and the chain all have to agree.</p></li>
-            <li><h3>Regulated-AI founders</h3><p>Shipping AI into credit, health, employment, or safety decisions, where the model&rsquo;s output is a regulated act.</p></li>
-            <li><h3>Cross-jurisdiction teams</h3><p>Standing up multi-entity and offshore structures, with counsel coordinated instead of contradicting each other.</p></li>
-            <li><h3>Pre-seed to Series&nbsp;A</h3><p>Early enough that the structure you choose now is the one you&rsquo;ll either build on or rebuild.</p></li>
+            <li><h3>PE operating partners &amp; value-creation teams</h3><p>Moving portfolio companies from stalled AI pilots to production systems their CISO has cleared, then reusing what works across sister companies in weeks.</p></li>
+            <li><h3>Healthcare &amp; life sciences platforms</h3><p>Vendor BAA review, payer-contract audits and clinical intake, run inside private, HIPAA-scoped deployments on AWS Bedrock or Google Vertex that keep no data.</p></li>
+            <li><h3>Financial services &amp; insurance</h3><p>AI in disputes, underwriting and compliance review, with rule-based checks, answers tied word for word to their sources, and an audit trail nobody can edit.</p></li>
+            <li><h3>Enterprise B2B &amp; legal-heavy software</h3><p>Clearing customers&rsquo; security reviews and a buyer&rsquo;s technical diligence, with code and data the company clearly owns and no third-party model training on it.</p></li>
           </ul>
         </section>
 
         {/* Tiers */}
         <section className="wf-sec wf-sec--line" aria-labelledby="tiers-title">
           <p className="wf-kicker">How it works</p>
-          <h2 id="tiers-title" className="sc-display sc-display--lg">Plain tiers. Prices on the page.</h2>
+          <h2 id="tiers-title" className="sc-display sc-display--lg">Fixed scope. Prices on the page.</h2>
           <div className="wf-tiers">
             <div className="wf-tier">
-              <div className="wf-tier__top"><span className="wf-tier__name">Operator</span><span className="wf-tier__price">$8,500<span>&thinsp;/ mo</span></span></div>
-              <p className="d">Fractional structural guidance across operations, strategy, and technology for pre-seed, seed, and growing SMB founders.</p>
+              <div className="wf-tier__top"><span className="wf-tier__name">1 · Governance sprint</span><span className="wf-tier__price">$35,000<span>&thinsp;/ 2 weeks</span></span></div>
+              <p className="d">Get your GC and CISO to a yes, or to a clear list of what stands between you and one.</p>
+              <ul className="wf-tier__list">
+                <li>Data-boundary specification, prepared for your counsel&rsquo;s privilege and compliance review</li>
+                <li>Architecture for a private deployment that keeps no data</li>
+                <li>A 50-case evaluation set built from your own documents</li>
+                <li>A working prototype in a sandbox</li>
+                <li>$10,000 credited toward stage 2</li>
+              </ul>
             </div>
             <div className="wf-tier wf-tier--feat">
-              <div className="wf-tier__top"><span className="wf-tier__name">Architect</span><span className="wf-tier__price">$15,000<span>&thinsp;/ mo</span></span></div>
+              <div className="wf-tier__top"><span className="wf-tier__name">2 · Production pod</span><span className="wf-tier__price">$165,000<span>&thinsp;/ 7 weeks</span></span></div>
               <span className="wf-tier__feat-tag">Most engagements</span>
-              <p className="d">For scaling enterprises and token networks launching custom tech, navigating global structures, or building in heavily regulated spaces.</p>
+              <p className="d">Ship the system to production, inside your environment.</p>
+              <ul className="wf-tier__list">
+                <li>An embedded team of four: a forward-deployed lead and three senior AI engineers</li>
+                <li>Connectors to your ERP, EHR or contract systems</li>
+                <li>Signed, logged human approval on every high-risk action</li>
+                <li>Ships only after passing a 250-case evaluation at 92% accuracy or better, with zero critical errors</li>
+              </ul>
             </div>
             <div className="wf-tier">
-              <div className="wf-tier__top"><span className="wf-tier__name">Project</span><span className="wf-tier__price">From $25,000</span></div>
-              <p className="d">Flat-fee, time-boxed engagements: full-stack builds, regulatory positioning audits, multi-entity structuring memos, SAFT drafting.</p>
+              <div className="wf-tier__top"><span className="wf-tier__name">3 · Portfolio clone</span><span className="wf-tier__price">$95,000<span>&thinsp;/ 3&ndash;4 weeks</span></span></div>
+              <p className="d">Bring a proven workflow to a sister company.</p>
+              <ul className="wf-tier__list">
+                <li>Calibrated to the new company&rsquo;s playbooks and data</li>
+                <li>Strict separation between each company&rsquo;s data</li>
+                <li>Evaluation suite re-run on the new company&rsquo;s own data before launch</li>
+                <li>Volume pricing under the portfolio agreement</li>
+              </ul>
             </div>
             <div className="wf-tier">
-              <div className="wf-tier__top"><span className="wf-tier__name">Custom</span><span className="wf-tier__price">Bespoke</span></div>
-              <p className="d">A custom advisory, development, or legal-engineering plan aligned to your timeline and capacity.</p>
+              <div className="wf-tier__top"><span className="wf-tier__name">Ongoing · Assurance</span><span className="wf-tier__price">$30,000<span>&thinsp;/ mo</span></span></div>
+              <p className="d">Keep it working as models, rules and the business change. Six-month term.</p>
+              <ul className="wf-tier__list">
+                <li>Weekly evaluation runs to catch drift and regressions</li>
+                <li>Model upgrades tested before they go live</li>
+                <li>Rule and playbook updates as regulations change</li>
+                <li>Four-hour response on critical incidents</li>
+              </ul>
             </div>
+          </div>
+          <div className="wf-terms">
+            <p><b>You own what we build for you.</b> Code, prompts, evaluation sets and data built for your company are yours. We keep our general-purpose tooling and license it to you, which is what makes a portfolio clone fast.</p>
+            <p><b>One agreement for the portfolio.</b> Built for lower-middle-market funds ($250M to $1.5B AUM): one umbrella MSA, each portfolio company contracting for its own work, with 10 to 15% volume pricing as more companies join.</p>
           </div>
         </section>
 
         {/* Posture */}
         <section className="wf-sec wf-sec--line">
           <p className="wf-kicker">The posture</p>
-          <p className="wf-posture">Not a law firm. We build what your counsel <em>reviews</em> and your team <em>runs</em>.</p>
+          <p className="wf-posture">Not a law firm. We build what your general counsel <em>signs off on</em> and your team <em>runs</em> in production.</p>
         </section>
 
         {/* Close */}
         <section className="wf-sec wf-close wf-sec--line">
-          <h2>Your structure and your systems are one design problem. Let&rsquo;s own the seam.</h2>
-          <a className="wf-btn" href="https://cal.com/beneficialtech">Book a scoping call</a>
+          <h2>Your compliance posture and your software architecture are one design problem. Let&rsquo;s solve it once.</h2>
+          <a className="wf-btn" href="https://cal.com/beneficialtech">Book a 15-minute scoping call</a>
         </section>
 
         <Footer />
@@ -305,6 +327,13 @@ body .sc-world__scrim.sc-scrim--band { background:linear-gradient(to top, rgba(0
 .wf-tier__price span { font-size:13px; color:var(--sc-ink-soft); font-weight:400; }
 .wf-tier__feat-tag { font:500 11px var(--sc-font-mono,"JetBrains Mono",monospace); letter-spacing:.1em; text-transform:uppercase; color:var(--sc-accent); }
 .wf-tier p.d { margin:0; color:var(--sc-ink-soft); font-size:14px; line-height:1.6; }
+.wf-tier__list { list-style:none; margin:0; padding:0; border-top:1px solid rgba(255,255,255,.08); }
+.wf-tier__list li { font-size:14px; line-height:1.5; color:var(--sc-ink); padding:.55rem 0 .55rem 1.1rem; border-bottom:1px solid rgba(255,255,255,.06); position:relative; }
+.wf-tier__list li::before { content:""; position:absolute; left:0; top:1.05rem; width:5px; height:5px; background:var(--sc-accent); }
+.wf-terms { display:grid; gap:1.2rem; margin-top:2rem; max-width:72ch; }
+@media (min-width:900px){ .wf-terms { grid-template-columns:1fr 1fr; max-width:none; gap:2.5rem; } }
+.wf-terms p { margin:0; font-size:14px; line-height:1.6; color:var(--sc-ink-soft); }
+.wf-terms b { color:var(--sc-ink); font-weight:500; }
 .wf-posture { max-width:24ch; font-size:clamp(2rem,5vw,3.4rem); font-weight:300; letter-spacing:-.03em; line-height:1.08; }
 .wf-posture em { font-style:normal; color:var(--sc-accent); }
 .wf-close { padding-block:clamp(6rem,13vw,10rem); }
