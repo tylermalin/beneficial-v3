@@ -54,6 +54,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${siteUrl}/resources/ai-search`,
+      lastModified: new Date('2026-12-07'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${siteUrl}/disclaimer`,
       lastModified: now,
       changeFrequency: 'yearly',

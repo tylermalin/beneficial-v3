@@ -23,6 +23,12 @@ const nextConfig = {
     ],
     unoptimized: true,
   },
+  async rewrites() {
+    return [
+      // Static, self-contained guide served at its canonical URL (no iframe, so crawlers read the full text here).
+      { source: '/resources/ai-search', destination: '/resources/ai-search/index.html' },
+    ]
+  },
   async redirects() {
     return [
       { source: '/studio', destination: '/', permanent: true },

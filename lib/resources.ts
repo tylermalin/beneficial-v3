@@ -21,6 +21,21 @@ export type Resource = {
 
 export const resources: Resource[] = [
   {
+    slug: 'ai-search',
+    title: 'How AI search engines choose what to cite',
+    subtitle:
+      'An evidence guide to AI search optimization: how Google AI Overviews, ChatGPT, Perplexity and Claude pick sources, which tactics work, and how to check they describe you accurately.',
+    format: 'Field guide · Interactive',
+    author: 'Tyler Malin',
+    excerpt:
+      'When Google shows an AI Overview, clicks to websites fall about 40%. This guide grades every common tactic against the evidence, builds your AI crawler rules, checks whether a passage is citable, and lays out a dated 90-day plan, including a version a small team can actually run.',
+    url: '/resources/ai-search',
+    status: 'available',
+    kind: 'external',
+    cta: 'Read the guide',
+    note: 'Free. No signup. 27 sources.',
+  },
+  {
     slug: 'everyday-legal-ai-playbook',
     title: 'The Everyday Legal AI Playbook',
     subtitle:
