@@ -5,11 +5,11 @@ import { legalEngineering } from '@/lib/expertise-data'
 export const metadata: Metadata = {
   title: 'Legal Engineering',
   description:
-    'Entities, agreements, and governance designed as one architecture — built to survive your next raise, your next jurisdiction, and serious diligence. Legal engineering from Beneficial Technology.',
+    'Turn your general counsel’s privilege, data-handling and contract playbooks into data boundaries, approval gates and audit trails the software enforces. Legal engineering for regulated PE portfolio companies. Not a law firm.',
   alternates: { canonical: 'https://www.beneficial.technology/expertise/legal-engineering' },
   openGraph: {
     title: 'Legal Engineering — Beneficial Technology',
-    description: 'Legal structure, designed like a system: entity and SPV architecture, IP chain of title, governance and regulatory mapping.',
+    description: 'Your counsel’s playbook, written into rules the system enforces: data boundaries, approval gates and audit trails.',
     url: 'https://www.beneficial.technology/expertise/legal-engineering',
     type: 'website',
   },

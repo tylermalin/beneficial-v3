@@ -3,13 +3,13 @@ import { ExpertisePage } from '@/components/expertise/expertise-page'
 import { capitalFormation } from '@/lib/expertise-data'
 
 export const metadata: Metadata = {
-  title: 'Capital Formation',
+  title: 'Capital & Exit Readiness',
   description:
-    'Be ready before investors start looking: capital architecture, diligence readiness, and term analysis so the structure, the numbers, and the story line up before the first meeting. From Beneficial Technology.',
+    'Be ready before a buyer or investor starts looking: technical diligence readiness for the AI stack, a reconciled diligence room, and plain-language term analysis for portfolio companies approaching a raise or an exit.',
   alternates: { canonical: 'https://www.beneficial.technology/expertise/capital-formation' },
   openGraph: {
-    title: 'Capital Formation — Beneficial Technology',
-    description: 'Close the gaps before investors find them: the right instrument, a reconciled data room, and plain-language term analysis.',
+    title: 'Capital & Exit Readiness — Beneficial Technology',
+    description: 'Close the gaps before a buyer finds them: AI stack documentation, a reconciled diligence room, and plain-language term analysis.',
     url: 'https://www.beneficial.technology/expertise/capital-formation',
     type: 'website',
   },

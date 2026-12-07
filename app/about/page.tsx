@@ -8,11 +8,11 @@ import { ArrowUpRight } from 'lucide-react'
 
 export const metadata = {
   title: 'About',
-  description: 'Operator-attorney led. Beneficial Technology provides fractional structural strategy and project-based legal engineering for founders building in regulated verticals. Tyler Malin: 15+ year law-firm experience, CFTC fellow, Fordham JD, CEO of Mālama Labs.',
+  description: 'Operator-attorney led. Beneficial Technology takes AI systems for regulated private equity portfolio companies past legal and security review and into production. Tyler Malin: 15+ years of law-firm experience, CFTC fellow, Fordham JD, CEO of Mālama Labs.',
   alternates: { canonical: 'https://www.beneficial.technology/about' },
   openGraph: {
     title: 'About — Beneficial Technology',
-    description: 'Operator-attorney led. Built for founders who can\'t afford the standard playbook.',
+    description: 'Operator-attorney led. Built for regulated companies where AI has to clear legal before it ships.',
     url: 'https://www.beneficial.technology/about',
     type: 'profile',
   },
@@ -32,10 +32,10 @@ export default function AboutPage() {
             <Eyebrow>About</Eyebrow>
             <h1 className="mt-6 text-[clamp(2.25rem,5.5vw,3.5rem)] font-light leading-[1.05] tracking-[-0.03em] text-body">
               Operator-attorney led.{' '}
-              <span className="headline-em">Built for founders who can&apos;t afford the standard playbook.</span>
+              <span className="headline-em">Built for regulated companies where AI has to clear legal before it ships.</span>
             </h1>
             <p className="mt-8 max-w-measure text-[18px] leading-[1.6] text-body">
-              Beneficial Technology is a one-person bench with a deep network. It exists because the founders building in regulated frontiers — tokens, climate assets, AI in regulated verticals — are systematically underserved by both the BigLaw and standalone startup-counsel markets.
+              Beneficial Technology is founder-led: Tyler leads every engagement and the embedded team that builds it. It exists because regulated companies, and the funds that own them, keep watching good AI projects stall between counsel, security and engineering, with no one whose job is to close the gap.
             </p>
           </div>
         </div>
@@ -55,13 +55,13 @@ export default function AboutPage() {
             </div>
             <div className="max-w-measure space-y-6 text-body">
               <p className="text-[18px] font-light leading-[1.6] text-body">
-                Most regulated startups don&apos;t fail because their lawyers wrote a bad memo. They fail because nobody is doing the work that sits <span className="text-ink">between</span> the law firm and the operating team — translating regulatory ambiguity into product, financing, and corporate-structure decisions that survive contact with reality.
+                Most regulated AI projects don&apos;t stall because the model is weak or the lawyers wrote a bad memo. They stall because nobody is doing the work that sits <span className="text-ink">between</span> counsel and the engineering team: turning privilege, data and contract rules into a system that enforces them, and that a security team and a buyer can verify.
               </p>
               <p className="text-[18px] leading-[1.6]">
-                BigLaw bills the hours but won&apos;t make the call. Boutique counsel ships the doc but doesn&apos;t see the whole company. Generalist fractional GCs default to caution and end up shipping nothing. Founders are left to bridge it themselves — usually after something has already gone wrong.
+                Law firms write the memo but don&apos;t build the system. AI vendors ship the model but don&apos;t own the compliance question. Internal teams are stretched across every portfolio priority at once. The pilot waits in committee, and the value-creation plan waits with it.
               </p>
               <p className="text-[18px] font-light leading-[1.5] text-ink">
-                We do the layer underneath. Structural strategy. Regulatory positioning. Instrument design. Counsel orchestration. The work that lawyers don&apos;t ship and that founders shouldn&apos;t be figuring out alone.
+                We do the layer in between. Data boundaries your counsel can review. Private deployments inside your own cloud. Evaluation suites that gate every release. Systems your GC can sign and your team can run.
               </p>
             </div>
           </div>
@@ -89,7 +89,7 @@ export default function AboutPage() {
                 — a hardware-signed environmental data infrastructure company working at the intersection of climate dMRV, tokenized environmental assets, and on-chain registries. The day job sharpens the night job: every retainer client benefits from the operating context of running a regulated startup in real time.
               </p>
               <p>
-                Beneficial Technology is built for the founders I&apos;d want at my own table — building in places the standard playbook doesn&apos;t fit, and needing a structural partner who can hold both the regulatory frame and the product frame at once.
+                Beneficial Technology is built for the operating teams and portfolio companies I&apos;d want at my own table: building in places the standard playbook doesn&apos;t fit, and needing one partner who can hold the regulatory frame and the engineering frame at once, and ship.
               </p>
 
               <Card variant="outline" className="mt-8 p-8">

@@ -19,7 +19,7 @@ const navItems: NavItem[] = [
       { href: "/expertise/legal-engineering", label: "Legal Engineering" },
       { href: "/expertise/ai-automation", label: "AI Automation" },
       { href: "/expertise/rwa-tokenization", label: "RWA Tokenization" },
-      { href: "/expertise/capital-formation", label: "Capital Formation" },
+      { href: "/expertise/capital-formation", label: "Capital & Exit Readiness" },
     ],
   },
   { href: "/work", label: "Work" },
