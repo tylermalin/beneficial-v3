@@ -65,6 +65,21 @@ export const resources: Resource[] = [
     cta: 'Run a free audit',
     note: 'No signup. Nothing uploaded, stored, or logged.',
   },
+  {
+    slug: 'tokenization-report',
+    title: 'Asset tokenization, 2018 to 2030',
+    subtitle:
+      'An interactive market report on real-world asset tokenization: the milestones from security tokens to tokenized Treasuries, on-chain AUM by asset class, and the 2030 projections.',
+    format: 'Report · Interactive',
+    author: 'Beneficial Technology',
+    excerpt:
+      'From the first security token offerings to tokenized Treasuries: the milestones that built the real-world asset market, on-chain AUM by asset class as of September 2026, and analyst projections of $2T to $16T by 2030.',
+    url: '/resources/tokenization-report',
+    status: 'available',
+    kind: 'external',
+    cta: 'Open the report',
+    note: 'Free. No signup.',
+  },
 ]
 
 export function findResource(slug: string): Resource | undefined {
