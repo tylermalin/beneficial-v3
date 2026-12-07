@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/tokenization`,
+      url: `${siteUrl}/resources/tokenization-report`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,

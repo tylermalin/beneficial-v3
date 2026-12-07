@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Navigation } from '@/components/navigation'
 
-const url = 'https://www.beneficial.technology/tokenization'
+const url = 'https://www.beneficial.technology/resources/tokenization-report'
 
 export const metadata: Metadata = {
   title: 'Tokenization timeline — asset tokenization, 2018 to 2030',
@@ -64,7 +64,8 @@ function JsonLd() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.beneficial.technology' },
-          { '@type': 'ListItem', position: 2, name: 'Tokenization timeline', item: url },
+          { '@type': 'ListItem', position: 2, name: 'Resources', item: 'https://www.beneficial.technology/resources' },
+          { '@type': 'ListItem', position: 3, name: 'Tokenization timeline', item: url },
         ],
       },
     ],

@@ -23,7 +23,6 @@ const navItems: NavItem[] = [
     ],
   },
   { href: "/work", label: "Work" },
-  { href: "/tokenization", label: "Tokenization" },
   { href: "/resources", label: "Resources" },
 ]
 
