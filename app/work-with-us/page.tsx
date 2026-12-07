@@ -12,36 +12,56 @@ const url = 'https://www.beneficial.technology/work-with-us'
 export const metadata: Metadata = {
   title: 'Work with us',
   description:
-    'Legal engineering, AI automation, RWA tokenization, and capital formation, designed as one architecture. Founder-led structural work for builders at the regulated frontier, with plain tiers and prices.',
+    'Get portfolio AI pilots past legal and security review and into production. Fixed-scope governance sprints, embedded engineering pods, portfolio clones and ongoing assurance for PE-backed healthcare, financial services and enterprise software companies.',
   alternates: { canonical: url },
   openGraph: {
     title: 'Work with us — Beneficial Technology',
-    description: 'One architecture, not three engagements. Four disciplines, plain tiers, prices on the page.',
+    description: 'One system your GC and CISO can sign. Fixed-scope engagements, prices on the page.',
     url,
     type: 'website',
   },
 }
 
 const CALLS = [
-  { title: "You're bringing a real asset on-chain.", body: 'Issuance, custody, and investor eligibility all have to line up, and each advisor only sees one of them.' },
-  { title: 'Your entity map is ahead of your paperwork.', body: "You're raising through an SPV, or across jurisdictions, and the structure grew faster than anyone documented it." },
-  { title: 'Your AI agents are starting to act.', body: "They sign, spend, or commit on behalf of an entity, and you need to know who's accountable when they do." },
-  { title: "Every advisor is right, and the plan still doesn't work.", body: 'Legal, technical, and capital advice each hold up alone. Together they contradict each other.' },
+  { title: 'The AI pilot has been in committee for months.', body: 'The demo worked. Legal, security and the vendor review are still going back and forth, and the value-creation plan is waiting on them.' },
+  { title: 'Your GC and CISO each have a different list of blockers.', body: 'Data retention, privilege, BAAs, hallucinated citations. Every objection is reasonable, and nobody owns the answer to all of them.' },
+  { title: 'One portfolio company got it working, and the others want it.', body: 'Sister companies need the same workflow, on their own data, without the first company’s data crossing over.' },
+  { title: 'Exit is on the horizon and the AI stack is undocumented.', body: 'A buyer will ask who owns the code, where the data goes and how the system is tested. You want clean answers before diligence starts.' },
 ]
 
+// Work With Us framing for each discipline, keyed by expertise slug.
+const PRACTICE_CARDS: Record<string, { problem: string; get: string }> = {
+  'legal-engineering': {
+    problem: 'Your GC needs to sign off, and the system’s rules live in a policy memo nobody can test.',
+    get: 'Your legal playbook translated into rules the software enforces: data boundaries, approval gates and audit trails your counsel can review line by line.',
+  },
+  'ai-automation': {
+    problem: 'The demo impressed people. Six months later it’s still a demo.',
+    get: 'A production system inside your own cloud: private model deployment, connectors to your existing systems, and an evaluation suite that gates every release.',
+  },
+  'rwa-tokenization': {
+    problem: 'A fund or portfolio company is bringing a real asset on-chain, and each advisor only sees one piece.',
+    get: 'The structure, custody and eligibility rules designed together, with an auditable link between the asset and its token.',
+  },
+  'capital-formation': {
+    problem: 'The next raise or exit will look hard at how the AI stack was built.',
+    get: 'Documentation a buyer’s diligence team can follow: who owns what, where the data goes, and how the system is tested.',
+  },
+}
+
 const PROCESS = [
-  { title: 'Structuring call (30 min).', body: 'Book a time, then answer a short intake so the call is about your structure, not your background. You leave with a first-pass view of the architecture and the riskiest seam in it.' },
-  { title: 'Scoped proposal.', body: 'A fixed scope, deliverables, and price, sent for e-signature. No open-ended hourly billing.' },
-  { title: 'Build.', body: 'We design and implement the structure, coordinate counsel and partners, and hand over documentation your investors and auditors can follow.' },
+  { title: 'Scoping call (15 min).', body: 'Tell us the workflow that’s stuck and who has to sign off. You leave with the two or three variables production actually turns on.' },
+  { title: 'Fixed-scope proposal.', body: 'Scope, deliverables, timeline and price, sent for e-signature, usually within 48 hours. No open-ended hourly billing.' },
+  { title: 'Build.', body: 'An embedded team designs, builds and tests the system inside your environment, and hands over documentation your GC, CISO and auditors can follow.' },
 ]
 
 const FAQ = [
-  { q: 'Are you a law firm?', a: 'No. We design the legal architecture and coordinate the work. Legal opinions, filings, and anything requiring a licensed attorney are handled by counsel, either yours or firms we work alongside.' },
-  { q: 'Who is this for?', a: "Pre-seed to Series A founders building where the standard legal playbook doesn't fit: token launches, climate assets, regulated AI, and cross-jurisdiction structures." },
-  { q: 'What does an engagement cost?', a: 'Plainly, and on this page. Operator is $8,500/mo, Architect is $15,000/mo, Project engagements start at $25,000, and Custom is scoped to the work. No open-ended hourly billing.' },
-  { q: 'What should I bring to the first call?', a: 'Just a short intake, answered before we talk, so the 30 minutes are about your structure rather than your background. No deck required.' },
-  { q: 'Do you work with our existing advisors?', a: 'Yes. Every engagement starts with Tyler, and where a matter needs licensed counsel, specialist engineers, or capital partners, we bring them in and keep the whole system coherent.' },
-  { q: 'Is the first call really free?', a: 'Yes. The structuring call is free, founder-led, and carries no obligation.' },
+  { q: 'Are you a law firm?', a: 'No. We design the system architecture and build the software. Legal determinations, privilege protocols and anything requiring a licensed attorney stay with your general counsel or outside counsel, who direct and approve that work.' },
+  { q: 'Who is this for?', a: 'Private equity operating teams and their portfolio companies in regulated sectors, especially healthcare and life sciences, financial services and insurance, and enterprise software, where AI has to clear legal and security review before it can ship.' },
+  { q: 'What does an engagement cost?', a: 'Plainly, and on this page. A governance sprint is $35,000 over two weeks, a production pod is $165,000 over seven weeks, a portfolio clone is $95,000 over three to four weeks, and ongoing assurance is $30,000 a month on a six-month term.' },
+  { q: 'Who owns what you build?', a: 'You do. Code, prompts, evaluation sets and data built for your company are yours and transfer with the company in a sale. We keep our general-purpose tooling and license it to you.' },
+  { q: 'Do you work with our GC, CISO and existing vendors?', a: 'Yes, that is the point. Every deliverable is built to be reviewed by your general counsel and security team, and the system runs inside your own cloud account alongside the tools you already use.' },
+  { q: 'Is the first call really free?', a: 'Yes. The scoping call is 15 minutes, free, and carries no obligation. If we are not the right fit, we will say so.' },
 ]
 
 export default function WorkWithUsPage() {
@@ -57,13 +77,14 @@ export default function WorkWithUsPage() {
           <div className="max-w-4xl">
             <Eyebrow>Work with us</Eyebrow>
             <h1 className="mt-6 text-[clamp(2.25rem,5.5vw,3.5rem)] font-light leading-[1.05] tracking-[-0.03em] text-body">
-              One architecture,{' '}
-              <span className="headline-em">not three engagements</span>.
+              One system your GC and CISO can sign,{' '}
+              <span className="headline-em">and your team can run</span>.
             </h1>
             <p className="mt-8 max-w-measure text-[18px] leading-[1.6] text-body">
-              Legal, technology, and capital aren&rsquo;t separate workstreams. They&rsquo;re one system
-              with three interfaces. Engage one discipline or all four; either way, each piece is
-              designed knowing how it connects to the others.
+              Portfolio AI rarely stalls on the model. It stalls between legal, security and
+              engineering, where every objection is reasonable and nobody owns the answer. We take
+              one workflow from &ldquo;it depends&rdquo; to production, then help you reuse it across
+              the portfolio.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Button href="https://cal.com/beneficialtech" external variant="accent" size="lg">Book a scoping call</Button>
@@ -106,22 +127,23 @@ export default function WorkWithUsPage() {
           </div>
           <div className="mt-8 lg:col-span-7 lg:mt-0">
             <p className="max-w-measure text-[18px] leading-[1.6] text-body">
-              Most people assume legal, technology, and capital are separate workstreams. They aren&rsquo;t.
-              They&rsquo;re one system with three interfaces.
+              Most teams treat compliance and engineering as separate workstreams. They aren&rsquo;t.
+              They&rsquo;re one design problem.
             </p>
             <p className="mt-5 max-w-measure text-[18px] leading-[1.6] text-body">
-              A token&rsquo;s economics depend on how the issuing entity is structured. That entity&rsquo;s
-              governance depends on what the software can actually enforce. And the raise depends on
-              whether investors can see all of it clearly in diligence.
+              Whether a model can touch patient data depends on where it runs and what it keeps.
+              Whether a reviewer can trust its output depends on whether every answer traces back to
+              a source. And whether a buyer pays for it at exit depends on whether all of that is
+              documented and tested.
             </p>
             <p className="mt-5 max-w-measure text-[18px] leading-[1.6] text-body">
-              When three firms design those pieces in parallel, the gaps between them show up late and
-              cost the most to fix. We start from the whole system, then engineer each connection
-              deliberately.
+              When legal writes a memo and engineering builds around it, the gaps show up late and
+              cost the most to fix. We write the rules into the system itself, so the thing your GC
+              approves is the thing that runs.
             </p>
             <div className="mt-8 flex flex-col gap-3 font-mono text-[13px] text-faint sm:flex-row sm:gap-8">
-              <span className="flex items-center gap-2"><span className="text-lime-400">→</span> One architecture, not three engagements</span>
-              <span className="flex items-center gap-2"><span className="text-lime-400">→</span> Every structure built to survive diligence</span>
+              <span className="flex items-center gap-2"><span className="text-lime-400">→</span> Rules in the code, not in a memo</span>
+              <span className="flex items-center gap-2"><span className="text-lime-400">→</span> Every system built to survive diligence</span>
             </div>
           </div>
         </div>
@@ -131,9 +153,9 @@ export default function WorkWithUsPage() {
       <section className="border-t border-line-hairline bg-canvas py-16 sm:py-24">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
           <Eyebrow>Expertise</Eyebrow>
-          <h2 className="mt-6 text-[clamp(1.6rem,3.6vw,2.5rem)] font-light tracking-[-0.02em] text-ink">Four disciplines. One architecture.</h2>
+          <h2 className="mt-6 text-[clamp(1.6rem,3.6vw,2.5rem)] font-light tracking-[-0.02em] text-ink">Four disciplines behind every engagement.</h2>
           <p className="mt-6 max-w-measure text-[18px] leading-[1.6] text-body">
-            Engage one or all four. Either way, each piece is designed knowing how it connects to the others.
+            Most engagements lead with legal engineering and AI automation. Tokenization and capital-formation work come in when a fund or portfolio company needs them, designed on the same system.
           </p>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {PRACTICES.map((p) => (
@@ -143,9 +165,9 @@ export default function WorkWithUsPage() {
                     <span className="tabular font-mono text-xs text-lime-400">{p.num}</span>
                     <h3 className="text-[22px] font-light tracking-[-0.01em] text-ink">{p.name}</h3>
                   </div>
-                  <p className="mt-4 text-[15px] leading-[1.6] text-faint">{p.whenPeopleCall.items[0].body}</p>
+                  <p className="mt-4 text-[15px] leading-[1.6] text-faint">{PRACTICE_CARDS[p.slug]?.problem ?? p.whenPeopleCall.items[0].body}</p>
                   <div className="mt-5 font-mono text-[12px] uppercase tracking-wider text-faint">What you get</div>
-                  <p className="mt-2 max-w-measure text-[15px] leading-[1.6] text-body">{p.deliverables.items[0].whatItIs}</p>
+                  <p className="mt-2 max-w-measure text-[15px] leading-[1.6] text-body">{PRACTICE_CARDS[p.slug]?.get ?? p.deliverables.items[0].whatItIs}</p>
                   <span className="mt-6 inline-flex items-center gap-2 font-mono text-sm text-lime-400">How this works →</span>
                 </Link>
               </Card>
@@ -175,17 +197,18 @@ export default function WorkWithUsPage() {
           <div className="mt-8 lg:col-span-7 lg:mt-0">
             <p className="max-w-measure text-[18px] leading-[1.6] text-body">
               I&rsquo;m Tyler Malin. I&rsquo;ve spent my career where law, technology, and capital collide:
-              carbon markets, blockchain-based measurement and verification, and now legal structures
-              for AI agents and tokenized real-world assets.
+              carbon markets, blockchain-based measurement and verification, and now production AI
+              systems that have to hold up in front of a general counsel, a CISO and a buyer.
             </p>
             <p className="mt-5 max-w-measure text-[18px] leading-[1.6] text-body">
-              I started Beneficial because I kept watching good ventures stall in the gaps between
-              their advisors. The lawyers were right. The engineers were right. The bankers were right.
-              The combined plan still didn&rsquo;t work.
+              I started Beneficial because I kept watching good projects stall in the gaps between
+              their advisors. The lawyers were right. The engineers were right. The security team was
+              right. The system still didn&rsquo;t ship.
             </p>
             <p className="mt-5 max-w-measure text-[18px] leading-[1.6] text-body">
-              Every engagement starts with me. Where a matter needs licensed counsel, specialist
-              engineers, or capital partners, I bring them in and keep the whole system coherent.
+              Every engagement starts with me. I lead the embedded team, work directly with your
+              counsel and security leads, and keep the whole system coherent from first call to
+              production.
             </p>
           </div>
         </div>

@@ -16,13 +16,13 @@ export function FinalCTA() {
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="mt-6 max-w-measure text-[clamp(2rem,5vw,3rem)] font-light leading-[1.05] tracking-[-0.03em] text-body">
-              30 minutes to establish whether there&apos;s a fit.{' '}
+              15 minutes to establish whether there&apos;s a fit.{' '}
               <span className="headline-em">No pitch</span>.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-measure text-[18px] leading-[1.6] text-body">
-              If you&apos;re stuck where strategy, AI, and regulation collide, the call is
+              If an AI rollout is stuck between legal, security and engineering, the call is
               free and short. If we&apos;re not the right partner, we&apos;ll tell you and
               point you somewhere better.
             </p>
@@ -30,7 +30,7 @@ export function FinalCTA() {
           <Reveal delay={0.15}>
             <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Button href="https://cal.com/beneficialtech" external variant="accent" size="lg">
-                Book a 30-min call
+                Book a 15-minute call
               </Button>
               <Button href="mailto:tyler@beneficial.technology" variant="ghost" size="lg" className="font-mono">
                 tyler@beneficial.technology

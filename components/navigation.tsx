@@ -19,18 +19,17 @@ const navItems: NavItem[] = [
       { href: "/expertise/legal-engineering", label: "Legal Engineering" },
       { href: "/expertise/ai-automation", label: "AI Automation" },
       { href: "/expertise/rwa-tokenization", label: "RWA Tokenization" },
-      { href: "/expertise/capital-formation", label: "Capital Formation" },
+      { href: "/expertise/capital-formation", label: "Capital & Exit Readiness" },
     ],
   },
   { href: "/work", label: "Work" },
-  { href: "/tokenization", label: "Tokenization" },
   { href: "/resources", label: "Resources" },
 ]
 
 const linkClass =
-  "group relative text-[13px] text-faint transition-colors duration-150 ease-obsidian-out hover:text-ink"
+  "group relative text-[14px] font-medium text-white transition-colors duration-150 ease-obsidian-out"
 const underline =
-  "absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-lime-400 transition-transform duration-200 ease-obsidian-out group-hover:scale-x-100"
+  "absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-200 ease-obsidian-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
@@ -49,8 +48,11 @@ export function Navigation() {
             {navItems.map((item) =>
               item.children ? (
                 <div key={item.label} className="group relative">
-                  <button className="flex items-center gap-1 text-[13px] text-faint transition-colors hover:text-ink">
-                    {item.label}
+                  <button className="relative flex items-center gap-1 text-[14px] font-medium text-white">
+                    <span className="relative">
+                      {item.label}
+                      <span className={underline} />
+                    </span>
                     <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180" />
                   </button>
                   <div className="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-3 opacity-0 transition-[opacity] duration-150 group-hover:visible group-hover:opacity-100">
