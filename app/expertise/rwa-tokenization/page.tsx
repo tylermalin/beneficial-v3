@@ -5,7 +5,7 @@ import { rwaTokenization } from '@/lib/expertise-data'
 export const metadata: Metadata = {
   title: 'RWA Tokenization',
   description:
-    'Bring a real asset on-chain, designed to hold up: the SPV, investor eligibility, custody, and on-chain rails built together from day one. RWA tokenization from Beneficial Technology.',
+    'Issuance structures for funds and portfolio companies bringing real assets on-chain, where the asset, the legal wrapper, and the on-chain rails are designed together. Built to hold up in diligence.',
   alternates: { canonical: 'https://www.beneficial.technology/expertise/rwa-tokenization' },
   openGraph: {
     title: 'RWA Tokenization — Beneficial Technology',
