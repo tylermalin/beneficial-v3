@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ENGAGEMENTS } from '@/lib/engagements'
 import { JetBrains_Mono, Fraunces } from 'next/font/google'
 import { GeistSans } from 'geist/font/sans'
 import './globals.css'
@@ -87,10 +88,10 @@ const jsonLd = {
       url: siteUrl,
       logo: `${siteUrl}/og`,
       image: `${siteUrl}/og`,
-      description: 'Structural and technical consulting for founders building at the regulated frontier: token launches, multi-jurisdiction entity structures, climate-asset frameworks, and regulated AI systems. Legal engineering is the coordination layer between a client\u2019s retained counsel and their operating team. Beneficial Technology is a consulting firm, not a law firm, and does not provide legal advice.',
+      description: 'Legal engineering and production AI for regulated private equity portfolios: fixed-scope governance sprints, embedded engineering pods, portfolio clones and ongoing assurance that take AI systems past general counsel and security review into production. Also structural work on tokenization and capital formation. Beneficial Technology is a consulting firm, not a law firm, and does not provide legal advice.',
       disambiguatingDescription: 'Beneficial Technology, LLC is a consulting firm, not a law firm. It does not provide legal advice, does not represent clients in legal matters, and does not file regulatory submissions. It performs structural and technical work upstream of legal and coordinates with the counsel each client separately retains.',
       areaServed: ['United States', 'European Union'],
-      knowsAbout: ['Token Launches', 'SAFT', 'SAFE-T', 'Multi-Entity Structures', 'Cayman and BVI Entity Structuring', 'Regulatory Positioning', 'Climate Asset Frameworks', 'DePIN', 'Tokenization', 'Compliance Architecture'],
+      knowsAbout: ['Production AI Governance', 'Private AI Deployment', 'AI Evaluation', 'HIPAA-Scoped AI Systems', 'Private Equity Portfolio Operations', 'AI Search Optimization', 'Token Launches', 'SAFT', 'SAFE-T', 'Multi-Entity Structures', 'Cayman and BVI Entity Structuring', 'Regulatory Positioning', 'Climate Asset Frameworks', 'DePIN', 'Tokenization', 'Compliance Architecture'],
       founder: {
         '@type': 'Person',
         '@id': `${siteUrl}/about#tyler-malin`,
@@ -116,29 +117,13 @@ const jsonLd = {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Engagements',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            name: 'Operator',
-            price: '8500',
-            priceCurrency: 'USD',
-            description: 'Fractional structural partner for pre-seed and seed founders. Up to 8h/month.',
-          },
-          {
-            '@type': 'Offer',
-            name: 'Architect',
-            price: '15000',
-            priceCurrency: 'USD',
-            description: 'Token launches, multi-jurisdiction structures, heavily regulated verticals. Up to 16h/month.',
-          },
-          {
-            '@type': 'Offer',
-            name: 'Project',
-            price: '25000',
-            priceCurrency: 'USD',
-            description: 'Flat-fee, scoped engagements with defined deliverables.',
-          },
-        ],
+        itemListElement: ENGAGEMENTS.map((e) => ({
+          '@type': 'Offer',
+          name: e.stage === 'Ongoing' ? `Ongoing: ${e.name}` : `Stage ${e.stage}: ${e.name}`,
+          price: e.price.replace(/[^0-9]/g, ''),
+          priceCurrency: 'USD',
+          description: `${e.desc} ${e.cadence}.`,
+        })),
       },
     },
     {
